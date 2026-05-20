@@ -33,7 +33,7 @@ docker info >/dev/null 2>&1 || {
 
 PORT="${APP_PORT:-3010}"
 echo
-echo "Graphics Project is running."
+echo "Kairix Graphics Builder is running."
 echo "Controller: http://localhost:${PORT}/controller"
 echo "GFX:        http://localhost:${PORT}/gfx"
 echo "Charts:     http://localhost:${PORT}/charts"

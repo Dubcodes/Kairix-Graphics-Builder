@@ -11,7 +11,7 @@ if [ -f .env ]; then
   set +a
 fi
 
-IMAGE="${IMAGE_NAME:-graphics-project:local}"
+IMAGE="${IMAGE_NAME:-kairix-graphics-builder:local}"
 PORT="${APP_PORT:-3010}"
 
 docker build --no-cache -t "$IMAGE" .

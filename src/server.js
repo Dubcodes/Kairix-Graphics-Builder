@@ -802,7 +802,7 @@ loadState()
     server = http.createServer(route);
     server.requestTimeout = 0;
     server.listen(PORT, "0.0.0.0", () => {
-      console.log(`Graphics Project running at http://localhost:${PORT}`);
+      console.log(`Kairix Graphics Builder running at http://localhost:${PORT}`);
       console.log(`Controller: http://localhost:${PORT}/controller`);
       console.log(`OBS GFX: http://localhost:${PORT}/gfx`);
     });

@@ -1,9 +1,11 @@
+name: kairix-graphics-builder
+
 services:
-  graphics-project:
+  kairix-graphics-builder:
     build: .
-    image: ${IMAGE_NAME:-graphics-project:local}
+    image: ${IMAGE_NAME:-kairix-graphics-builder:local}
     pull_policy: never
-    container_name: graphics-project
+    container_name: ${CONTAINER_NAME:-kairix-graphics-builder}
     restart: unless-stopped
     ports:
       - "${APP_PORT:-3010}:3010"
@@ -15,9 +17,9 @@ services:
     volumes:
       - ./src:/app/src:ro
       - ./public:/app/public:ro
-      - graphics-project-data:/app/data
-      - graphics-project-exports:/app/exports
+      - kairix-graphics-builder-data:/app/data
+      - kairix-graphics-builder-exports:/app/exports
 
 volumes:
-  graphics-project-data:
-  graphics-project-exports:
+  kairix-graphics-builder-data:
+  kairix-graphics-builder-exports:

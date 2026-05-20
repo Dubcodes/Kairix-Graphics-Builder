@@ -1,8 +1,10 @@
+name: kairix-graphics-builder
+
 services:
-  graphics-project:
-    image: ${IMAGE_NAME:-graphics-project:local}
+  kairix-graphics-builder:
+    image: ${IMAGE_NAME:-kairix-graphics-builder:local}
     pull_policy: never
-    container_name: graphics-project
+    container_name: ${CONTAINER_NAME:-kairix-graphics-builder}
     restart: unless-stopped
     ports:
       - "${APP_PORT:-3010}:3010"
@@ -12,11 +14,11 @@ services:
       EXPORT_DIR: /app/exports
       CHROMIUM_PATH: /usr/bin/chromium
     volumes:
-      - ${PROJECT_DIR:-/home/mainuser/graphics-project}/src:/app/src:ro
-      - ${PROJECT_DIR:-/home/mainuser/graphics-project}/public:/app/public:ro
-      - graphics-project-data:/app/data
-      - graphics-project-exports:/app/exports
+      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/src:/app/src:ro
+      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/public:/app/public:ro
+      - kairix-graphics-builder-data:/app/data
+      - kairix-graphics-builder-exports:/app/exports
 
 volumes:
-  graphics-project-data:
-  graphics-project-exports:
+  kairix-graphics-builder-data:
+  kairix-graphics-builder-exports:

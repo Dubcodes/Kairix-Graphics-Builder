@@ -11,10 +11,11 @@ if [ -f .env ]; then
   set +a
 fi
 
-docker restart graphics-project
+CONTAINER="${CONTAINER_NAME:-kairix-graphics-builder}"
+docker restart "$CONTAINER"
 PORT="${APP_PORT:-3010}"
 
 echo
-echo "Restarted graphics-project."
+echo "Restarted ${CONTAINER}."
 echo "Check the running app version at:"
 echo "http://localhost:${PORT}/api/version"

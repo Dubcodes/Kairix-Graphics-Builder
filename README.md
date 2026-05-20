@@ -1,14 +1,14 @@
-# Graphics Project
+# Kairix Graphics Builder
 
-Interactive graphics controller and transparent OBS graphics output for animated charts, stats, callouts, paths, and PNG sequence exports.
+Kairix Graphics Builder is a Docker-ready web app for designing animated transparent charts, stats, callouts, paths, and on-screen video graphics for editing, YouTube, and livestream workflows.
 
 ## Quick Start
 
 The easiest install path is Docker Compose. From any machine with Docker installed:
 
 ```bash
-git clone <your-repo-url> graphics-project
-cd graphics-project
+git clone <your-repo-url> Kairix-Graphics-Builder
+cd Kairix-Graphics-Builder
 bash scripts/install.sh
 ```
 
@@ -42,7 +42,8 @@ Set a different host port by editing `.env`:
 
 ```bash
 APP_PORT=3010
-IMAGE_NAME=graphics-project:local
+IMAGE_NAME=kairix-graphics-builder:local
+CONTAINER_NAME=kairix-graphics-builder
 ```
 
 ## Pages
@@ -101,18 +102,19 @@ Set these stack environment variables when needed:
 
 ```text
 APP_PORT=3010
-IMAGE_NAME=graphics-project:local
-PROJECT_DIR=/absolute/path/to/graphics-project
+IMAGE_NAME=kairix-graphics-builder:local
+CONTAINER_NAME=kairix-graphics-builder
+PROJECT_DIR=/absolute/path/to/Kairix-Graphics-Builder
 ```
 
 The stack is:
 
 ```yaml
 services:
-  graphics-project:
-    image: ${IMAGE_NAME:-graphics-project:local}
+  kairix-graphics-builder:
+    image: ${IMAGE_NAME:-kairix-graphics-builder:local}
     pull_policy: never
-    container_name: graphics-project
+    container_name: ${CONTAINER_NAME:-kairix-graphics-builder}
     restart: unless-stopped
     ports:
       - "${APP_PORT:-3010}:3010"
@@ -122,14 +124,14 @@ services:
       EXPORT_DIR: /app/exports
       CHROMIUM_PATH: /usr/bin/chromium
     volumes:
-      - ${PROJECT_DIR:-/home/mainuser/graphics-project}/src:/app/src:ro
-      - ${PROJECT_DIR:-/home/mainuser/graphics-project}/public:/app/public:ro
-      - graphics-project-data:/app/data
-      - graphics-project-exports:/app/exports
+      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/src:/app/src:ro
+      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/public:/app/public:ro
+      - kairix-graphics-builder-data:/app/data
+      - kairix-graphics-builder-exports:/app/exports
 
 volumes:
-  graphics-project-data:
-  graphics-project-exports:
+  kairix-graphics-builder-data:
+  kairix-graphics-builder-exports:
 ```
 
 After changing `src/server.js`, restart from Portainer or run:
@@ -161,7 +163,7 @@ Recommended first-time Git setup after creating an empty repository on GitHub, G
 ```bash
 git init
 git add .
-git commit -m "Initial graphics-project release"
+git commit -m "Initial Kairix Graphics Builder release"
 git branch -M main
 git remote add origin <your-repo-url>
 git push -u origin main

@@ -6,7 +6,7 @@ cd "$PROJECT_DIR"
 
 MESSAGE="${*:-}"
 if [ -z "$MESSAGE" ]; then
-  MESSAGE="Update graphics project"
+  MESSAGE="Update Kairix Graphics Builder"
 fi
 
 if [ ! -d .git ]; then
