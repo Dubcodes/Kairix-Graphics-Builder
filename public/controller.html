@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Graphics Controller</title>
+    <link rel="icon" type="image/png" href="/graphics-icon.png">
+    <link rel="apple-touch-icon" href="/graphics-icon.png">
+    <link rel="stylesheet" href="/css/app.css?v=20260515-ui12">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <a class="brand-logo-link" href="https://buymeacoffee.com/dubcodes" target="_blank" rel="noreferrer" title="Support DubCodes on Buy Me a Coffee">
+            <img class="brand-logo" src="/graphics-icon.png" alt="DubCodes">
+          </a>
+          <div>
+            <div class="eyebrow">graphics-project</div>
+            <h1>Controller</h1>
+            <div class="version-pill" title="With the live-mount stack, static UI edits only need a browser refresh. Server edits need a container restart. Check /api/version after restart.">UI 2026-05-15-ui12</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="saveStatus" class="status-pill">Loading</span>
+          <a class="button ghost" href="/charts" title="Browse available chart types and load one into the controller">Charts</a>
+          <a class="button ghost" href="/gfx" target="_blank" rel="noreferrer" title="Open the transparent graphics page for OBS">Open GFX</a>
+          <button id="triggerButton" class="button primary" type="button" title="Replay the current in-animation from the start">Trigger</button>
+          <button id="outButton" class="button" type="button" title="Play the selected out animation manually">Out</button>
+          <button id="surpriseButton" class="button accent" type="button" title="Pick a suitable chart, palette, template, icons, and animation combination">Surprise me</button>
+          <button id="resetButton" class="button danger" type="button" title="Clear the current project state and generated exports">Reset project</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel stack">
+          <section id="sceneSection" class="panel-section" data-lock-panel="scene">
+            <h2>Scene</h2>
+            <label>
+              <span>Project</span>
+              <input data-path="scene.name" type="text" autocomplete="off">
+            </label>
+            <div class="split">
+              <label>
+                <span>Chart</span>
+                <select data-path="scene.type">
+                  <option value="bar">Vertical bars</option>
+                  <option value="hbar">Horizontal bars</option>
+                  <option value="line">Line chart</option>
+                  <option value="area">Area chart</option>
+                  <option value="donut">Donut share</option>
+                  <option value="pie">Pie chart</option>
+                  <option value="circular">Circular chart</option>
+                  <option value="concentric">Concentric diagram</option>
+                  <option value="cards">Stat cards</option>
+                  <option value="callout">Text callout</option>
+                  <option value="list">List graphic</option>
+                  <option value="comparison">Side by side comparison</option>
+                  <option value="timeline">Timeline</option>
+                  <option value="bubble">Bubble chart</option>
+                  <option value="bubbleRace">Bubble race</option>
+                  <option value="scatter">Scatter plot</option>
+                  <option value="venn">Venn diagram</option>
+                  <option value="sunburst">Sunburst chart</option>
+                  <option value="fan">Fan chart</option>
+                  <option value="windrose">Windrose chart</option>
+                  <option value="tape">Tape diagram</option>
+                  <option value="gantt">Gantt chart</option>
+                  <option value="treemap">Tree map</option>
+                  <option value="grid">Grid</option>
+                  <option value="decision">Decision tree</option>
+                  <option value="radar">Radar chart</option>
+                  <option value="chord">Chord chart</option>
+                  <option value="conveyor">Conveyor belt</option>
+                  <option value="electronics">Power flow</option>
+                  <option value="lowerThird">Lower third</option>
+                  <option value="titleCard">Title card</option>
+                  <option value="counter">Counter</option>
+                  <option value="gauge">Gauge</option>
+                  <option value="progress">Progress meter</option>
+                  <option value="scoreboard">Scoreboard</option>
+                  <option value="ticker">Ticker</option>
+                </select>
+              </label>
+              <label>
+                <span>Template</span>
+                <select data-path="scene.template">
+                  <option value="clean">Clean</option>
+                  <option value="broadcast">Broadcast</option>
+                  <option value="neon">Neon edge</option>
+                  <option value="editorial">Editorial</option>
+                  <option value="minimal">Minimal</option>
+                  <option value="sports">Sports</option>
+                </select>
+              </label>
+            </div>
+            <div class="split three">
+              <label>
+                <span>Canvas W</span>
+                <input data-path="canvas.width" data-type="number" type="number" min="640" max="7680" step="1">
+              </label>
+              <label>
+                <span>Canvas H</span>
+                <input data-path="canvas.height" data-type="number" type="number" min="360" max="4320" step="1">
+              </label>
+              <label>
+                <span>Safe margin</span>
+                <input data-path="canvas.safeMargin" data-type="number" type="number" min="0" max="400" step="1">
+              </label>
+            </div>
+          </section>
+
+          <section id="textSection" class="panel-section" data-lock-panel="text">
+            <h2>Text</h2>
+            <label>
+              <span>Title</span>
+              <input data-path="scene.title" type="text" autocomplete="off">
+            </label>
+            <label>
+              <span>Subtitle</span>
+              <input data-path="scene.subtitle" type="text" autocomplete="off">
+            </label>
+            <label>
+              <span>Callout</span>
+              <textarea data-path="scene.callout" rows="3"></textarea>
+            </label>
+            <label>
+              <span>Note</span>
+              <input data-path="scene.note" type="text" autocomplete="off">
+            </label>
+          </section>
+
+          <section id="dataSection" class="panel-section" data-lock-panel="data">
+            <div class="section-head">
+              <h2>Data</h2>
+              <div class="button-row">
+                <button id="randomValuesButton" class="button small" type="button" title="Generate fresh test values for the current rows">Random values</button>
+                <button id="addDataButton" class="button small" type="button" title="Add a new data row">Add row</button>
+              </div>
+            </div>
+            <div id="dataRows" class="data-rows"></div>
+            <div class="split three">
+              <label>
+                <span>Prefix</span>
+                <input data-path="appearance.valuePrefix" type="text" autocomplete="off">
+              </label>
+              <label>
+                <span>Suffix</span>
+                <input data-path="appearance.valueSuffix" type="text" autocomplete="off">
+              </label>
+              <label>
+                <span>Decimals</span>
+                <input data-path="appearance.decimals" data-type="number" type="number" min="0" max="4" step="1">
+              </label>
+            </div>
+          </section>
+
+          <section id="iconSection" class="panel-section" data-lock-panel="icons">
+            <h2>Animated Icons</h2>
+            <p class="panel-note">Apply one animated icon style to every data row and the path. Individual row icons can still be changed in the data table.</p>
+            <div class="icon-grid" id="iconShowcase"></div>
+          </section>
+        </aside>
+
+        <section class="preview-column">
+          <div class="preview-toolbar">
+            <div>
+              <div class="eyebrow">transparent output</div>
+              <h2>Preview</h2>
+            </div>
+            <input id="obsUrl" class="obs-url" readonly>
+            <button id="copyObsButton" class="button small" type="button" title="Copy the transparent graphics URL for OBS">Copy URL</button>
+          </div>
+          <div class="preview-stage">
+            <iframe id="previewFrame" src="/gfx?preview=1" title="Graphics preview"></iframe>
+          </div>
+          <div class="under-preview-grid">
+            <section id="animationSection" class="panel panel-section utility-card" data-lock-panel="animation">
+              <h2>Animation</h2>
+              <div class="split three">
+                <label>
+                  <span>Duration</span>
+                  <input data-path="animation.duration" data-type="number" type="number" min="100" max="30000" step="100">
+                </label>
+                <label>
+                  <span>Stagger</span>
+                  <input data-path="animation.stagger" data-type="number" type="number" min="0" max="2000" step="20">
+                </label>
+                <label>
+                  <span>Reset delay</span>
+                  <input data-path="animation.triggerDelay" data-type="number" type="number" min="0" max="3000" step="100">
+                </label>
+              </div>
+              <div class="split">
+                <label>
+                  <span>Easing</span>
+                  <select data-path="animation.easing">
+                    <option value="linear">Linear</option>
+                    <option value="easeOutCubic">Ease out</option>
+                    <option value="easeInOutCubic">Ease in out</option>
+                    <option value="backOut">Back out</option>
+                    <option value="elasticOut">Elastic out</option>
+                    <option value="expoOut">Expo out</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Enter</span>
+                  <select data-path="animation.enter">
+                    <option value="rise">Rise</option>
+                    <option value="pop">Pop</option>
+                    <option value="slide">Slide</option>
+                    <option value="wipe">Wipe</option>
+                    <option value="draw">Draw</option>
+                    <option value="drop">Drop</option>
+                    <option value="zoom">Zoom</option>
+                    <option value="spin">Spin</option>
+                    <option value="none">None</option>
+                  </select>
+                </label>
+              </div>
+              <div class="switch-grid">
+                <label class="checkline"><input data-path="animation.countUp" data-type="boolean" type="checkbox"> Count up</label>
+              </div>
+              <div class="split">
+                <label>
+                  <span>Out style</span>
+                  <select data-path="animation.outStyle">
+                    <option value="slide">Slide</option>
+                    <option value="drop">Drop</option>
+                    <option value="zoom">Zoom</option>
+                    <option value="spin">Spin</option>
+                    <option value="wipe">Wipe</option>
+                    <option value="none">None</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Out duration</span>
+                  <input data-path="animation.outDuration" data-type="number" type="number" min="100" max="30000" step="100">
+                </label>
+              </div>
+              <div class="switch-grid">
+                <label class="checkline"><input data-path="animation.autoOut" data-type="boolean" type="checkbox"> Auto out</label>
+              </div>
+              <label>
+                <span>Auto out delay</span>
+                <input data-path="animation.autoOutDelay" data-type="number" type="number" min="0" max="120000" step="500">
+              </label>
+            </section>
+
+            <section id="motionSection" class="panel panel-section utility-card" data-lock-panel="motion">
+              <h2>Motion</h2>
+              <div class="switch-grid">
+                <label class="checkline"><input data-path="motion.wiggleEnabled" data-type="boolean" type="checkbox"> Wiggle</label>
+                <label class="checkline"><input data-path="motion.iconMotion" data-type="boolean" type="checkbox"> Animated icons</label>
+              </div>
+              <div class="split">
+                <label>
+                  <span>Target</span>
+                  <select data-path="motion.wiggleTarget">
+                    <option value="chart">Chart</option>
+                    <option value="path">Path</option>
+                    <option value="icons">Icons</option>
+                    <option value="all">All</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Speed</span>
+                  <input data-path="motion.wiggleSpeed" data-type="number" type="number" min="0.05" max="8" step="0.05">
+                </label>
+              </div>
+              <label>
+                <span>Wiggle amount</span>
+                <input data-path="motion.wiggleAmount" data-type="number" type="range" min="0" max="80" step="1">
+              </label>
+              <label>
+                <span>Icon intensity</span>
+                <input data-path="motion.iconIntensity" data-type="number" type="range" min="0" max="3" step="0.05">
+              </label>
+            </section>
+
+            <section id="exportSection" class="panel panel-section utility-card">
+              <h2>Export</h2>
+              <div class="split two-two">
+                <label>
+                  <span>Width</span>
+                  <input id="exportWidth" type="number" value="1920" min="320" max="7680" step="1">
+                </label>
+                <label>
+                  <span>Height</span>
+                  <input id="exportHeight" type="number" value="1080" min="180" max="4320" step="1">
+                </label>
+                <label>
+                  <span>FPS</span>
+                  <input id="exportFps" type="number" value="30" min="1" max="120" step="1">
+                </label>
+                <label>
+                  <span>Seconds</span>
+                  <input id="exportSeconds" type="number" value="4" min="0.1" max="120" step="0.1">
+                </label>
+                <label>
+                  <span>Frame time</span>
+                  <input id="exportFrameTime" type="number" value="1" min="0" max="86400" step="0.1">
+                </label>
+              </div>
+              <button id="exportButton" class="button primary full" type="button" title="Render a transparent PNG sequence using the selected duration and FPS">Render PNG sequence</button>
+              <button id="exportFrameButton" class="button full" type="button" title="Render one transparent PNG at the selected frame time without replaying the preview animation">Render single PNG</button>
+              <div id="exportResult" class="export-result"></div>
+              <div class="section-head export-head">
+                <h2>Recent</h2>
+                <button id="refreshExportsButton" class="button small" type="button">Refresh</button>
+              </div>
+              <div id="exportHistory" class="export-history"></div>
+            </section>
+
+            <section id="presetSection" class="panel panel-section utility-card">
+              <h2>Presets</h2>
+              <label>
+                <span>Name</span>
+                <input id="presetName" type="text" autocomplete="off" placeholder="Episode graph style">
+              </label>
+              <div class="split">
+                <button id="savePresetButton" class="button" type="button" title="Save this chart state on the server">Save</button>
+                <button id="downloadPresetButton" class="button" type="button" title="Download this chart state as a JSON file">Export JSON</button>
+              </div>
+              <label>
+                <span>Saved</span>
+                <select id="presetSelect"></select>
+              </label>
+              <div class="split">
+                <button id="loadPresetButton" class="button" type="button" title="Load the selected saved chart state">Load</button>
+                <button id="deletePresetButton" class="button danger" type="button" title="Delete the selected saved preset">Delete</button>
+              </div>
+              <label>
+                <span>Import JSON</span>
+                <input id="presetFile" type="file" accept="application/json,.json">
+              </label>
+            </section>
+          </div>
+        </section>
+
+        <aside class="panel stack">
+          <section id="lookSection" class="panel-section" data-lock-panel="look">
+            <h2>Look</h2>
+            <div class="split">
+              <label>
+                <span>Palette</span>
+                <select data-path="appearance.palette" id="paletteSelect">
+                  <option value="signal">Signal</option>
+                  <option value="ember">Ember</option>
+                  <option value="fresh">Fresh</option>
+                  <option value="citrus">Citrus</option>
+                  <option value="mono">Mono pop</option>
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+              <label>
+                <span>Background</span>
+                <select data-path="appearance.background">
+                  <option value="transparent">Transparent</option>
+                  <option value="solid">Solid preview</option>
+                </select>
+              </label>
+            </div>
+            <div id="colorChips" class="color-chips"></div>
+            <div class="switch-grid">
+              <label class="checkline"><input data-path="appearance.showLabels" data-type="boolean" type="checkbox"> Labels</label>
+              <label class="checkline"><input data-path="appearance.showValues" data-type="boolean" type="checkbox"> Values</label>
+              <label class="checkline"><input data-path="appearance.showLegend" data-type="boolean" type="checkbox"> Legend</label>
+              <label class="checkline"><input data-path="appearance.showGrid" data-type="boolean" type="checkbox"> Grid</label>
+            </div>
+            <label>
+              <span>Glow</span>
+              <input data-path="appearance.glow" data-type="number" type="range" min="0" max="1" step="0.01">
+            </label>
+            <label>
+              <span>Corner radius</span>
+              <input data-path="appearance.cornerRadius" data-type="number" type="range" min="0" max="80" step="1">
+            </label>
+            <label>
+              <span>Stroke width</span>
+              <input data-path="appearance.strokeWidth" data-type="number" type="range" min="1" max="40" step="1">
+            </label>
+          </section>
+
+          <section id="pathSection" class="panel-section" data-lock-panel="path">
+            <div class="section-head">
+              <h2>Path</h2>
+              <div class="button-row">
+                <button id="previousPathStepButton" class="button small" type="button" title="Enable step mode and animate the path arrow back to the previous point">Back</button>
+                <button id="stepPathButton" class="button small" type="button" title="Enable step mode and advance the path arrow to the next point">Step</button>
+                <button id="resetPathStepButton" class="button small" type="button" title="Move the stepped path arrow back to the first point">Start</button>
+                <button id="undoPointButton" class="button small" type="button">Undo</button>
+                <button id="clearPathButton" class="button small" type="button">Clear</button>
+              </div>
+            </div>
+            <div class="switch-grid">
+              <label class="checkline"><input data-path="path.enabled" data-type="boolean" type="checkbox"> Enabled</label>
+              <label class="checkline" title="Repeat the moving path arrow using Travel time"><input data-path="animation.loop" data-type="boolean" type="checkbox"> Loop</label>
+              <label class="checkline"><input data-path="path.dash" data-type="boolean" type="checkbox"> Dashed</label>
+              <label class="checkline"><input data-path="path.showIcons" data-type="boolean" type="checkbox"> Icons</label>
+              <label class="checkline" title="Use Back, Step, and Start to move the arrow point-by-point"><input data-path="path.stepMode" data-type="boolean" type="checkbox"> Step mode</label>
+              <label class="checkline" title="Ease the continuous path movement instead of moving at a constant speed"><input data-path="path.smoothMotion" data-type="boolean" type="checkbox"> Smooth motion</label>
+              <label class="checkline" title="Draw and follow a curved route between points"><input data-path="path.curved" data-type="boolean" type="checkbox"> Curved path</label>
+            </div>
+            <div class="step-readout" id="pathStepReadout">Step 0 / 0</div>
+            <div class="split">
+              <label title="Milliseconds for the arrow to travel the full path in normal or loop mode">
+                <span>Travel time</span>
+                <input data-path="path.travelDuration" data-type="number" type="number" min="300" max="60000" step="100">
+              </label>
+              <label title="Milliseconds for each Back or Step movement in step mode. Set to 0 for instant jumps.">
+                <span>Step time</span>
+                <input data-path="path.stepDuration" data-type="number" type="number" min="0" max="10000" step="50">
+              </label>
+            </div>
+            <div class="split three">
+              <label>
+                <span>Color</span>
+                <input data-path="path.color" type="color">
+              </label>
+              <label>
+                <span>Width</span>
+                <input data-path="path.width" data-type="number" type="number" min="1" max="80" step="1">
+              </label>
+              <label>
+                <span>Icon</span>
+                <select data-path="path.icon">
+                  <option value="target">Target</option>
+                  <option value="spark">Spark</option>
+                  <option value="sparkle">Sparkle</option>
+                  <option value="play">Play</option>
+                  <option value="diamond">Diamond</option>
+                  <option value="circle">Circle</option>
+                  <option value="water">Water</option>
+                  <option value="fire">Fire</option>
+                  <option value="wheel">Wheel</option>
+                  <option value="power">Power</option>
+                  <option value="flow">Flow</option>
+                </select>
+              </label>
+            </div>
+            <svg id="pathEditor" class="path-editor" viewBox="0 0 1920 1080" role="img" aria-label="Path editor"></svg>
+          </section>
+
+        </aside>
+      </main>
+    </div>
+
+    <script src="/js/controller.js?v=20260515-ui12"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+services:
+  graphics-project:
+    image: ${IMAGE_NAME:-graphics-project:local}
+    pull_policy: never
+    container_name: graphics-project
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3010}:3010"
+    environment:
+      PORT: "3010"
+      DATA_DIR: /app/data
+      EXPORT_DIR: /app/exports
+      CHROMIUM_PATH: /usr/bin/chromium
+    volumes:
+      - ${PROJECT_DIR:-/home/mainuser/graphics-project}/src:/app/src:ro
+      - ${PROJECT_DIR:-/home/mainuser/graphics-project}/public:/app/public:ro
+      - graphics-project-data:/app/data
+      - graphics-project-exports:/app/exports
+
+volumes:
+  graphics-project-data:
+  graphics-project-exports:

@@ -1,0 +1,17 @@
+{
+  "name": "graphics-project",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Controller and transparent OBS graphics renderer with PNG sequence export.",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check public/js/controller.js && node --check public/js/gfx.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
