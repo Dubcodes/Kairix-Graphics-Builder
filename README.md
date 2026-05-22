@@ -2,12 +2,51 @@
 
 Kairix Graphics Builder is a Docker-ready web app for designing animated transparent charts, stats, callouts, paths, and on-screen video graphics for editing, YouTube, and livestream workflows.
 
-## Quick Start
+## Quick Start For Portainer
 
-The easiest install path is Docker Compose. From any machine with Docker installed:
+The easiest install path is Portainer with the prebuilt GitHub Container Registry image.
+
+1. In Portainer, create a new stack.
+2. Choose Git repository.
+3. Use this repository URL:
+
+```text
+https://github.com/Dubcodes/Kairix-Graphics-Builder.git
+```
+
+4. Use the `main` branch.
+5. Set the compose path to:
+
+```text
+portainer-stack.yml
+```
+
+6. Add this environment variable if you want to change the host port:
+
+```text
+APP_PORT=3010
+```
+
+7. Deploy the stack, then open:
+
+```text
+http://YOUR-SERVER-IP:3010/controller
+```
+
+The Portainer stack pulls:
+
+```text
+ghcr.io/dubcodes/kairix-graphics-builder:latest
+```
+
+Every push to `main` builds and publishes a fresh image through GitHub Actions.
+
+## Quick Start For Local Docker
+
+For a cloned development install on any machine with Docker:
 
 ```bash
-git clone <your-repo-url> Kairix-Graphics-Builder
+git clone https://github.com/Dubcodes/Kairix-Graphics-Builder.git Kairix-Graphics-Builder
 cd Kairix-Graphics-Builder
 bash scripts/install.sh
 ```
@@ -84,7 +123,7 @@ Animated icons are selected from each data row's `Icon` dropdown or from the pat
 
 ## Docker Compose
 
-`docker-compose.yml` is the portable setup for cloned installs. It builds locally, stores project data and exports in named Docker volumes, and live-mounts `src` and `public` so small UI edits do not need another image build.
+`docker-compose.yml` is the portable setup for cloned development installs. It builds locally, stores project data and exports in named Docker volumes, and live-mounts `src` and `public` so small UI edits do not need another image build.
 
 Manual compose commands:
 
@@ -96,15 +135,12 @@ docker compose down
 
 ## Portainer
 
-For Portainer, use `portainer-stack.yml`. If Portainer cannot build from a Git checkout or host path, build the image once on the Docker host, then deploy the stack with the already-built local image.
+For Portainer, use `portainer-stack.yml`. It does not build from local source files. It pulls the published image from GitHub Container Registry, which makes installs and updates much cleaner.
 
-Set these stack environment variables when needed:
+Set this stack environment variable when needed:
 
 ```text
 APP_PORT=3010
-IMAGE_NAME=kairix-graphics-builder:local
-CONTAINER_NAME=kairix-graphics-builder
-PROJECT_DIR=/absolute/path/to/Kairix-Graphics-Builder
 ```
 
 The stack is:
@@ -112,9 +148,9 @@ The stack is:
 ```yaml
 services:
   kairix-graphics-builder:
-    image: ${IMAGE_NAME:-kairix-graphics-builder:local}
-    pull_policy: never
-    container_name: ${CONTAINER_NAME:-kairix-graphics-builder}
+    image: ghcr.io/dubcodes/kairix-graphics-builder:latest
+    pull_policy: always
+    container_name: kairix-graphics-builder
     restart: unless-stopped
     ports:
       - "${APP_PORT:-3010}:3010"
@@ -124,8 +160,6 @@ services:
       EXPORT_DIR: /app/exports
       CHROMIUM_PATH: /usr/bin/chromium
     volumes:
-      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/src:/app/src:ro
-      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/public:/app/public:ro
       - kairix-graphics-builder-data:/app/data
       - kairix-graphics-builder-exports:/app/exports
 
@@ -134,25 +168,9 @@ volumes:
   kairix-graphics-builder-exports:
 ```
 
-After changing `src/server.js`, restart from Portainer or run:
+After a new commit reaches `main`, wait for the GitHub Action named `Build and publish Docker image` to finish. Then redeploy the Portainer stack so it pulls `latest` again.
 
-```bash
-bash scripts/restart-app.sh
-```
-
-If the Dockerfile or dependencies change, rebuild the image:
-
-```bash
-bash scripts/rebuild-image.sh
-```
-
-If you want to bypass Portainer for a quick full update, this builds the image and recreates the container with the same live mounts and volumes:
-
-```bash
-bash scripts/update-container.sh
-```
-
-After restart or redeploy, check `http://localhost:3010/api/version`, adjusting the port if you changed `APP_PORT`.
+After redeploy, check `http://localhost:3010/api/version`, adjusting the host or port if needed.
 
 The app serves exported PNG frames back through the controller, so named volumes are fine. If you prefer direct file access on the Docker host, replace the exports volume with a bind mount such as `/your/host/exports:/app/exports`.
 
@@ -180,6 +198,8 @@ On another device or server, pull and restart/rebuild with:
 ```bash
 bash scripts/update.sh
 ```
+
+For Portainer installs, update by pushing to GitHub, waiting for the image publish action, then redeploying the Portainer Git-backed stack.
 
 Do not commit `.env`, `data/`, `exports/`, or `node_modules/`; `.gitignore` already excludes them.
 
