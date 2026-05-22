@@ -1,10 +1,8 @@
-name: kairix-graphics-builder
-
 services:
   kairix-graphics-builder:
-    image: ${IMAGE_NAME:-kairix-graphics-builder:local}
-    pull_policy: never
-    container_name: ${CONTAINER_NAME:-kairix-graphics-builder}
+    image: ghcr.io/dubcodes/kairix-graphics-builder:latest
+    pull_policy: always
+    container_name: kairix-graphics-builder
     restart: unless-stopped
     ports:
       - "${APP_PORT:-3010}:3010"
@@ -14,8 +12,6 @@ services:
       EXPORT_DIR: /app/exports
       CHROMIUM_PATH: /usr/bin/chromium
     volumes:
-      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/src:/app/src:ro
-      - ${PROJECT_DIR:-/home/mainuser/kairix-graphics-builder}/public:/app/public:ro
       - kairix-graphics-builder-data:/app/data
       - kairix-graphics-builder-exports:/app/exports
 
